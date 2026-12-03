@@ -40,14 +40,17 @@ if (in_array($aksi, ['tambah', 'ubah'], true)) {
 
     try {
         $s->execute();
-        $msg = 'Kategori berhasil dihapus.';
+        $s->close();
+        header('Location: kategori.php?pesan=' . urlencode('Kategori berhasil dihapus.'));
+        exit;
     } catch (mysqli_sql_exception $e) {
-        $msg = 'Kategori tidak dapat dihapus karena digunakan transaksi.';
+        $s->close();
+        header('Location: kategori.php?error=' . urlencode('Kategori tidak dapat dihapus karena digunakan transaksi.'));
+        exit;
     }
-
-    $s->close();
 } else {
-    $msg = 'Aksi tidak dikenali.';
+    header('Location: kategori.php?error=' . urlencode('Aksi tidak dikenali.'));
+    exit;
 }
 
 header('Location: kategori.php?pesan=' . urlencode($msg));

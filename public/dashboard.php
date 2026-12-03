@@ -116,6 +116,9 @@ require __DIR__ . '/../includes/header.php';
         </div>
     </div>
 </div>
+<?php if ($saldo < 0): ?>
+    <div class="alert alert-warning">Peringatan: pengeluaran <?= $admin ? 'seluruh pengguna' : 'Anda' ?> sudah melebihi pemasukan (saldo minus).</div>
+<?php endif; ?>
 <p class="text-muted">Rekap ini <?= $admin ? 'mencakup seluruh pengguna.' : 'hanya menampilkan data akun Anda.' ?></p>
 <a href="transaksi.php" class="btn btn-outline-primary btn-sm">Lihat transaksi »</a>
 <?php if ($admin): ?>

@@ -32,7 +32,7 @@ function validasi_transaksi($tanggal, $kategori_id, $jenis, $jumlah)
 function validasi_kategori($nama_kategori, $jenis)
 {
     $errors = [];
-    if (trim($nama_kategori) === '' || mb_strlen($nama_kategori) > 50) {
+    if (trim($nama_kategori) === '' || strlen($nama_kategori) > 50) {
         $errors[] = 'Nama kategori wajib diisi (maks. 50 karakter).';
     }
     if (!in_array($jenis, ['pemasukan', 'pengeluaran'], true)) {
